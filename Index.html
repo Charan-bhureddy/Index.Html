@@ -1,0 +1,403 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Github, Linkedin, Mail, Phone, MapPin, ExternalLink, GraduationCap, Award, Briefcase, Code2, Cpu } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+// ----------
+// Helpers
+// ----------
+const Section = ({ id, title, subtitle, children }) => (
+  <section id={id} className="scroll-mt-24" aria-labelledby={`${id}-title`}>
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5 }}
+      className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"
+    >
+      <div className="mb-6">
+        <h2 id={`${id}-title`} className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h2>
+        {subtitle && <p className="mt-1 text-muted-foreground">{subtitle}</p>}
+      </div>
+      {children}
+    </motion.div>
+  </section>
+);
+
+const Pill = ({ children }) => (
+  <Badge variant="secondary" className="px-3 py-1 rounded-full text-sm font-medium mr-2 mb-2">{children}</Badge>
+);
+
+// ----------
+// Main Component
+// ----------
+export default function Portfolio() {
+  const contact = {
+    name: "B Charan Kumar Reddy",
+    title: "B.Tech CSE @ Mohan Babu University (2022–2026)",
+    location: "Tirupati, Andhra Pradesh",
+    email: "b.charancherry076@gmail.com",
+    phone: "+91-9542034996",
+    linkedin: "https://www.linkedin.com/in/charan-bhureddy",
+    github: "https://github.com/charanbhureddy",
+  };
+
+  const objective = `Looking for a job opportunity where I can apply my programming and problem-solving skills in computer vision to real-world problems, and gain hands-on experience with industry tools and workflows.`;
+
+  const skills = {
+    Languages: ["Java", "Python", "HTML", "CSS", "JavaScript"],
+    Development: ["Android (Java)", "UI/UX Design"],
+    Frameworks: ["ReactJS", "Bootstrap"],
+    Databases: ["MySQL"],
+    Tools: ["Git", "GitHub", "Version Control"],
+    "Soft Skills": [
+      "Customer Focus",
+      "Strategic Thinking",
+      "Problem Solving",
+      "Communication",
+      "Blue-Sky Thinking",
+      "Teamwork",
+      "Attention to Detail",
+      "Adaptability",
+      "Reasoning",
+      "End-to-End Thinking",
+      "Presentation Skills",
+      "Decision Making",
+    ],
+  };
+
+  const education = [
+    {
+      school: "Mohan Babu University, Tirupati",
+      degree: "B.Tech in Computer Science",
+      meta: "CGPA: 8.95",
+      period: "2022 – 2026",
+    },
+    {
+      school: "Sai Sri Chaitanya Junior College, Palamaner",
+      degree: "Intermediate",
+      meta: "Percentage: 78%",
+      period: "2020 – 2022",
+    },
+    {
+      school: "Sri Sarada English Medium High School, Palamaner",
+      degree: "Secondary",
+      meta: "Percentage: 93%",
+      period: "2019 – 2020",
+    },
+  ];
+
+  const experience = [
+    {
+      role: "AWS Academy Cloud Foundations Intern",
+      org: "EduSkills (Virtual)",
+      period: "Aug 2025 – Present",
+      bullets: [
+        "Hands-on exposure to AWS compute, storage, networking, IAM.",
+        "Completed guided labs and core cloud concepts.",
+      ],
+    },
+    {
+      role: "Java Development Intern",
+      org: "ShadowFox (Virtual)",
+      period: "Aug 2025 – Present",
+      bullets: [
+        "Worked on Java-based development tasks and coding challenges.",
+        "Strengthened problem-solving via hands-on project work.",
+      ],
+    },
+    {
+      role: "Web Development Intern",
+      org: "ApexPlanet Software Pvt. Ltd. (Virtual)",
+      period: "Aug 2025 – Present",
+      bullets: [
+        "Developing responsive web pages using HTML, CSS, JavaScript.",
+        "Improved frontend development and UI/UX design skills.",
+      ],
+    },
+  ];
+
+  const projects = [
+    {
+      name: "Image Compressor Tool",
+      desc:
+        "Compress images to a desired file size with minimal quality loss. Includes cropping and real-time preview.",
+      tags: ["JavaScript", "Canvas", "UX"],
+      link: "https://github.com/Charan-bhureddy/Image-compressor",
+    },
+    {
+      name: "Fancy Restaurant Website",
+      desc:
+        "Full-stack responsive website with modern UI/UX, animated menu cards, and responsive layout.",
+      tags: ["HTML", "CSS", "JavaScript"],
+      link: "https://github.com/Charan-bhureddy/French-Delight",
+    },
+    {
+      name: "Food Analyzer Android App",
+      desc:
+        "Android app that analyzes food images for protein, fat, carbs, and recommends if healthy.",
+      tags: ["Android", "Java", "ML"],
+      link: "https://github.com/Charan-bhureddy/FoodAnalyzerApp",
+    },
+    {
+      name: "Student Feedback System",
+      desc:
+        "Secure PHP/MySQL web app for collecting and analyzing student feedback.",
+      tags: ["PHP", "MySQL", "Security"],
+      link: "https://github.com/Charan-bhureddy/Student-Feedback-System",
+    },
+  ];
+
+  const certs = [
+    "Master course in Full Stack Development (Great Learning)",
+    "AI Workshop (Be10x)",
+    "TCS ION Digital Certification",
+  ];
+
+  const extras = [
+    "Freelancing (graphic design, content writing)",
+    "Participated in various tech fests and acknowledgment camps",
+    "Explored and installed custom Android ROMs",
+    "Gained knowledge on Linux command-line tools",
+  ];
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Sticky Nav */}
+      <header className="sticky top-0 z-50 backdrop-blur border-b bg-background/70">
+        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <a href="#home" className="font-semibold tracking-tight">{contact.name}</a>
+          <div className="hidden sm:flex items-center gap-6 text-sm">
+            <a href="#about" className="hover:opacity-80">About</a>
+            <a href="#skills" className="hover:opacity-80">Skills</a>
+            <a href="#experience" className="hover:opacity-80">Experience</a>
+            <a href="#projects" className="hover:opacity-80">Projects</a>
+            <a href="#education" className="hover:opacity-80">Education</a>
+            <a href="#certifications" className="hover:opacity-80">Certifications</a>
+            <a href="#extras" className="hover:opacity-80">Extras</a>
+            <a href="#contact" className="hover:opacity-80">Contact</a>
+          </div>
+        </nav>
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="relative overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+        >
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs mb-4">
+                <Cpu className="h-3.5 w-3.5" /> Computer Vision • Full‑Stack • Android
+              </div>
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+                Hi, I'm <span className="underline decoration-dashed underline-offset-4">{contact.name}</span>
+              </h1>
+              <p className="mt-4 text-muted-foreground max-w-prose">
+                {objective}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Button asChild>
+                  <a href="#projects">
+                    <Code2 className="h-4 w-4 mr-2" /> View Projects
+                  </a>
+                </Button>
+                <Button variant="outline" asChild>
+                  <a href={contact.github} target="_blank" rel="noreferrer">
+                    <Github className="h-4 w-4 mr-2" /> GitHub
+                  </a>
+                </Button>
+                <Button variant="outline" asChild>
+                  <a href={contact.linkedin} target="_blank" rel="noreferrer">
+                    <Linkedin className="h-4 w-4 mr-2" /> LinkedIn
+                  </a>
+                </Button>
+              </div>
+              <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 text-sm">
+                <span className="inline-flex items-center"><MapPin className="h-4 w-4 mr-2" />{contact.location}</span>
+                <a className="inline-flex items-center hover:underline" href={`mailto:${contact.email}`}><Mail className="h-4 w-4 mr-2" />{contact.email}</a>
+                <a className="inline-flex items-center hover:underline" href={`tel:${contact.phone}`}><Phone className="h-4 w-4 mr-2" />{contact.phone}</a>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="aspect-square rounded-2xl border bg-gradient-to-br from-muted to-background grid place-content-center text-center p-8">
+                <div>
+                  <span className="text-6xl">👨‍💻</span>
+                  <p className="mt-4 text-sm text-muted-foreground">Building fast, usable, and delightful software.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* About */}
+      <Section id="about" title="About" subtitle={contact.title}>
+        <Card>
+          <CardContent className="p-6">
+            <p className="leading-relaxed">
+              I'm a Computer Science undergrad passionate about <strong>computer vision</strong>,
+              full‑stack web development, and Android. I enjoy turning ideas into practical
+              products—clean UI, robust APIs, and a focus on performance. Currently exploring
+              cloud concepts through AWS Academy while sharpening my Java and React skills.
+            </p>
+          </CardContent>
+        </Card>
+      </Section>
+
+      {/* Skills */}
+      <Section id="skills" title="Skills" subtitle="Technologies & strengths I work with">
+        <div className="grid md:grid-cols-2 gap-6">
+          {Object.entries(skills).map(([group, items]) => (
+            <Card key={group}>
+              <CardHeader>
+                <CardTitle className="text-base font-semibold">{group}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-wrap">
+                {items.map((s) => (
+                  <Pill key={s}>{s}</Pill>
+                ))}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* Experience */}
+      <Section id="experience" title="Experience" subtitle="Internships & hands‑on learning">
+        <div className="grid lg:grid-cols-3 gap-6">
+          {experience.map((exp) => (
+            <Card key={exp.role} className="h-full">
+              <CardHeader className="space-y-1">
+                <CardTitle className="text-base font-semibold flex items-center gap-2">
+                  <Briefcase className="h-4 w-4" /> {exp.role}
+                </CardTitle>
+                <p className="text-sm text-muted-foreground">{exp.org} • {exp.period}</p>
+              </CardHeader>
+              <CardContent>
+                <ul className="list-disc pl-5 space-y-2 text-sm">
+                  {exp.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* Projects */}
+      <Section id="projects" title="Projects" subtitle="Selected work & repositories">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {projects.map((p) => (
+            <Card key={p.name} className="group h-full">
+              <CardHeader>
+                <CardTitle className="text-base font-semibold flex items-center gap-2">
+                  <Code2 className="h-4 w-4" /> {p.name}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">{p.desc}</p>
+                <div className="mb-4 flex flex-wrap">
+                  {p.tags.map((t) => (
+                    <Pill key={t}>{t}</Pill>
+                  ))}
+                </div>
+                <Button asChild variant="outline" className="w-full">
+                  <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center">
+                    View on GitHub <ExternalLink className="h-4 w-4 ml-2" />
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* Education */}
+      <Section id="education" title="Education" subtitle="Academic background">
+        <div className="grid md:grid-cols-3 gap-6">
+          {education.map((ed) => (
+            <Card key={ed.school}>
+              <CardHeader>
+                <CardTitle className="text-base font-semibold flex items-center gap-2">
+                  <GraduationCap className="h-4 w-4" /> {ed.school}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm">
+                <p className="font-medium">{ed.degree}</p>
+                <p className="text-muted-foreground">{ed.meta}</p>
+                <p className="mt-1">{ed.period}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* Certifications */}
+      <Section id="certifications" title="Certifications" subtitle="Courses & workshops">
+        <Card>
+          <CardContent className="p-6">
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+              {certs.map((c) => (
+                <li key={c} className="flex items-start gap-2">
+                  <Award className="h-4 w-4 mt-0.5" />
+                  <span>{c}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      </Section>
+
+      {/* Extras */}
+      <Section id="extras" title="Extra‑Curricular" subtitle="Things I explore beyond coursework">
+        <Card>
+          <CardContent className="p-6">
+            <ul className="grid sm:grid-cols-2 gap-2 text-sm">
+              {extras.map((e) => (
+                <li key={e} className="list-disc ml-5">{e}</li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      </Section>
+
+      {/* Contact */}
+      <Section id="contact" title="Contact" subtitle="Let’s build something great together">
+        <Card>
+          <CardContent className="p-6">
+            <div className="grid md:grid-cols-3 gap-4 text-sm">
+              <a className="inline-flex items-center gap-2 hover:underline" href={contact.linkedin} target="_blank" rel="noreferrer">
+                <Linkedin className="h-4 w-4" /> LinkedIn
+              </a>
+              <a className="inline-flex items-center gap-2 hover:underline" href={contact.github} target="_blank" rel="noreferrer">
+                <Github className="h-4 w-4" /> GitHub
+              </a>
+              <a className="inline-flex items-center gap-2 hover:underline" href={`mailto:${contact.email}`}>
+                <Mail className="h-4 w-4" /> {contact.email}
+              </a>
+              <span className="inline-flex items-center gap-2"><Phone className="h-4 w-4" /> {contact.phone}</span>
+              <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" /> {contact.location}</span>
+            </div>
+          </CardContent>
+        </Card>
+      </Section>
+
+      {/* Footer */}
+      <footer className="border-t mt-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between text-xs text-muted-foreground">
+          <p>© {new Date().getFullYear()} {contact.name}. All rights reserved.</p>
+          <div className="flex items-center gap-3">
+            <a href="#home" className="hover:underline">Back to top</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
